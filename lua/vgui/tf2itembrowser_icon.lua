@@ -467,6 +467,18 @@ local unusual_icon_overrides = { //used with PEPlus_BoundsToView to set custom c
 	unusual_scaredsouls_purple_parent = {Vector(-8,-8,4), Vector(8,8,20)},
 	unusual_scaredsouls_green_parent = {Vector(-8,-8,4), Vector(8,8,20)},
 	unusual_scaredsouls_orange_parent = {Vector(-8,-8,4), Vector(8,8,20)},
+	//smissmas 2026
+	unusual_celestialdial_teamcolor_red = {Vector(-8,-22,-8), Vector(8,-6,8)},
+	unusual_celestialdial_teamcolor_blue = {Vector(-8,-22,-8), Vector(8,-6,8)},
+	unusual_celestialdial_purple_parent = {Vector(-8,-22,-8), Vector(8,-6,8)},
+	unusual_celestialdial_green_parent = {Vector(-8,-22,-8), Vector(8,-6,8)},
+	unusual_companygift_teamcolor_red = {Vector(-8,-8,-8), Vector(16,8,8)},
+	unusual_companygift_teamcolor_blue = {Vector(-8,-8,-8), Vector(16,8,8)},
+	unusual_fimbulwinter_teamcolor_red = {Vector(-14,-14,-5), Vector(14,14,23)},
+	unusual_fimbulwinter_teamcolor_blue = {Vector(-14,-14,-5), Vector(14,14,23)},
+	unusual_gildedsnowflakes_teamcolor_red = {Vector(-14,-14,-7), Vector(14,14,21)},
+	unusual_gildedsnowflakes_teamcolor_blue = {Vector(-14,-14,-7), Vector(14,14,21)},
+	unusual_gildedsnowflakes_parent_white = {Vector(-14,-14,-7), Vector(14,14,21)},
 }
 
 
