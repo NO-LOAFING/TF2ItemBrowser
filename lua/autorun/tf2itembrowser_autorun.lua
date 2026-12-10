@@ -1599,6 +1599,9 @@ if CLIENT then
 	end
 	tf.cv_icon_size = CreateClientConVar("cl_tf2itembrowser_iconsize", "1", true, false, "Size of icons in TF2 item browser (1 = small, 2 = large)", 1, #tf.item_icon_sizes)
 
+	tf.icon_red = Material("vgui/store/store_redteam.vmt")
+	tf.icon_blu = Material("vgui/store/store_blueteam.vmt")
+
 	tf.popup_w = 480 //keep the width consistent between popup panels, so that when we switch from mouseoverpanel to spawnpanel, it maintains the same horizontal position; global because this is used by both TF2ItemBrowser and TF2ItemBrowser_Icon
 	tf.popup_pad = 25 //34 would match the padding in tf2's backpack screen, but our text is smaller (13px, from 18px), so scale it down proportionately
 	tf.betweenitems = 8

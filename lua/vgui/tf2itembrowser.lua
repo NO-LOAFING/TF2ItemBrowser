@@ -1,8 +1,5 @@
 CreateClientConVar("cl_tf2itembrowser_advbone", "0", true, false, "Use advanced bonemerge to attach items", 0, 1)
 CreateClientConVar("cl_tf2itembrowser_hidedependencywarning", "0", true, false, "If 1, never show the \"missing addons\" popup when opening the browser", 0, 1)
-	
-local icon_red = Material("vgui/store/store_redteam.vmt")
-local icon_blu = Material("vgui/store/store_blueteam.vmt")
 
 
 
@@ -475,12 +472,12 @@ function PANEL:Init()
 	end
 	buttons.Button1 = vgui.Create("DButton", buttons)
 	function buttons.Button1.DoClick() buttons:SetValue(false) end
-	function buttons.Button1:Paint(w,h) ButtonPaint(self,w,h,icon_red,false) end
+	function buttons.Button1:Paint(w,h) ButtonPaint(self,w,h,tf.icon_red,false) end
 	buttons.Button1:SetText("")
 	tf.AddTFButtonSounds(buttons.Button1)
 	buttons.Button2 = vgui.Create("DButton", buttons)
 	function buttons.Button2.DoClick() buttons:SetValue(true) end
-	function buttons.Button2:Paint(w,h) ButtonPaint(self,w,h,icon_blu, true) end
+	function buttons.Button2:Paint(w,h) ButtonPaint(self,w,h,tf.icon_blu, true) end
 	buttons.Button2:SetText("")
 	tf.AddTFButtonSounds(buttons.Button2)
 	function buttons:PerformLayout()

@@ -2940,6 +2940,11 @@ function PANEL:CreateSpawnPanel()
 						if override then
 							icon.view = PEPlus_BoundsToView(override[1], override[2])
 						end
+						if entry.name:EndsWith("_teamcolor_red") then
+							icon.team_icon = tf.icon_red
+						elseif entry.name:EndsWith("_teamcolor_blue") then
+							icon.team_icon = tf.icon_blu
+						end
 						local old_Paint = icon.Paint
 						function icon.Paint(_,w,h)
 							//custom background
@@ -2961,6 +2966,13 @@ function PANEL:CreateSpawnPanel()
 								local w2 = w * 0.75
 								local h2 = h * 0.75
 								surface.DrawTexturedRect((w-w2)/2, (h-h2)/2, w2, h2)
+							end
+
+							//add team icon to team-colored fx
+							if icon.team_icon then
+								surface.SetDrawColor(255,255,255,128)
+								surface.SetMaterial(icon.team_icon)
+								surface.DrawTexturedRect(w-8-20, 8, 20, 20)
 							end
 						end
 						//custom text label; this is multiline so do the same textWrap approach as AddItemText
