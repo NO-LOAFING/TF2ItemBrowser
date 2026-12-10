@@ -630,11 +630,13 @@ for k, v in pairs (s.items) do
 			},
 			[1] = {
 				name = "#TR_Eng_MoveTitle", //Building Placement
-				model_player = "models/buildables/" .. name .. "_placement.mdl" //these are hard-coded based on the item model in tf2 code (https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_obj_sapper.cpp#L396)
+				model_player = "models/buildables/" .. name .. "_placement.mdl", //these are hard-coded based on the item model in tf2 code (https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/server/tf/tf_obj_sapper.cpp#L396)
+				_festivizer_replaces_model = "models/buildables/" .. name .. "_festivized_placement.mdl",
 			},
 			[2] = {
 				name = "#TR_Eng1_SpyRemoveTitle", //Sapped Buildings; not the best name, but there aren't any strings for words like "placed, built, attached, deployed"
-				model_player = "models/buildables/" .. name .. "_placed.mdl"
+				model_player = "models/buildables/" .. name .. "_placed.mdl",
+				_festivizer_replaces_model = "models/buildables/" .. name .. "_festivized_placed.mdl",
 			},
 		}
 	//Add selectable inactive/active animations for 1179 The Thermal Thruster
@@ -1285,6 +1287,7 @@ function tf.GetItemModelVisuals(data)
 	//note: there's also visuals.show_player_bodygroup_name, only used by 1098 The Classic with value "bullets", which doesn't appear to do anything
 
 	//Now get overrides from style
+	local festivizer_replace = false
 	if i.visuals and i.visuals.styles then //this is never contained in visuals_red/visuals_blu
 		local style = i.visuals.styles[data.style]
 		if !data.team and style.model_player_per_class_red then
@@ -1320,6 +1323,8 @@ function tf.GetItemModelVisuals(data)
 				vis.ply_bg_forced[k] = true
 			end
 		end
+		//hack: festivized sappers use an entirely different model for placement model styles instead of attaching the festivizer submodel
+		festivizer_replace = style._festivizer_replaces_model
 	end
 
 	if vis.skin == nil then
@@ -1336,9 +1341,13 @@ function tf.GetItemModelVisuals(data)
 	end
 	local att = GetVisualsValue(i, data.team, "attached_models_festive")
 	if att then
-		vis.models.attached_festive = {}
-		for k, v in SortedPairs (att) do
-			table.insert(vis.models.attached_festive, v.model)
+		vis.models.attached_festive = {} //this still needs to be present even if we're doing festivizer_replace instead
+		if festivizer_replace and data.models and data.models.attached_festive then
+			vis.models.item = festivizer_replace
+		else
+			for k, v in SortedPairs (att) do
+				table.insert(vis.models.attached_festive, v.model)
+			end
 		end
 	end
 	vis.models.wearable = i.extra_wearable
