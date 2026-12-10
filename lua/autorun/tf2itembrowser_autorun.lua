@@ -366,10 +366,7 @@ SafeAmendItem(111, "Baseball Bill's Sports Shine", function(i) i.model_player = 
 SafeAmendItem(117, "Ritzy Rick's Hair Fixative", function(i) i.model_player = nil end)
 SafeAmendItem(118, "Texas Slim's Dome Shine", function(i) i.model_player = nil end)
 
-//these specific item models have icon_camera attachments in nonsense positions, don't use them
-//SafeAmendItem(527, "The Widowmaker", function(i) i._disable_icon_camera = true end) //this one's borderline but at least the item's visible; also even valve have succumbed to this bad camera placement https://steamcommunity.com/market/listings/440/Festivized%20Professional%20Killstreak%20Widowmaker
-SafeAmendItem(528, "The Short Circuit", function(i) i._disable_icon_camera = true end)
-SafeAmendItem(588, "The Pomson 6000", function(i) i._disable_icon_camera = true end)
+//this specific item model has an icon_camera attachment in a nonsense positions, don't use it
 SafeAmendItem(1179, "The Thermal Thruster", function(i) i._disable_icon_camera = true end)
 
 //the pass time jack's name is the broken localization string #Weapon_Passtime_Gun, and its icon is the stock wrench
