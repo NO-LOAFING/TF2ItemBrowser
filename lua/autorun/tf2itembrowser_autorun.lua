@@ -2885,10 +2885,6 @@ if SERVER then
 			else
 				effect_mats[tf.EFFECT_UBER] = effect_mats.blu
 			end
-			if i.visuals and i.visuals.material_override then 
-				effect_mats[tf.EFFECT_NONE] = i.visuals.material_override 
-				effect_mats[tf.EFFECT_JARATE] = i.visuals.material_override
-			end
 		end
 
 		//Spawn the item using the retrieved model, skin and bodygroups. To do this, we mostly just emulate sandbox's CCSpawn function
@@ -2967,6 +2963,9 @@ if SERVER then
 
 			//Update material override of each submodel
 			local mat = effect_mats[data.fx]
+			if !mat and i.visuals and i.visuals.material_override and role == "item" then //only apply material_override to base model
+				mat = i.visuals.material_override 
+			end
 			if mat then
 				e2:SetMaterial(mat)
 				duplicator.StoreEntityModifier(e2, "material", {MaterialOverride = mat})

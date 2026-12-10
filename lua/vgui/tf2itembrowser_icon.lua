@@ -1488,7 +1488,7 @@ function PANEL:CreateItemModels(data, disable_fallback_model) //data is a separa
 				mat = "models/player/shared/gold_player"
 			elseif data.fx == tf.EFFECT_ICE then
 				mat = "models/player/shared/ice_player"
-			elseif i.visuals and i.visuals.material_override then
+			elseif i.visuals and i.visuals.material_override and v.role == "item" then //only apply material_override to base model
 				mat = i.visuals.material_override
 			end
 			if mat then ent:SetMaterial(mat) end
