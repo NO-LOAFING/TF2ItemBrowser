@@ -1639,7 +1639,7 @@ function PANEL:CreateItemParticles(models, bailfunc, data)
 			end
 
 			//unusual and default particles
-			local function AddEffect(tab)
+			local function AddEffect(tab, is_unusual)
 				local name = tab.system
 				if name:EndsWith("_teamcolor_red") and data.team then
 					name = string.Replace(name, "_teamcolor_red", "_teamcolor_blue")
@@ -1653,7 +1653,7 @@ function PANEL:CreateItemParticles(models, bailfunc, data)
 				end
 
 				local part
-				if data.pe_unusual_offset or ent.ShouldAddParticles == "no_model_fallback" then //https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/particle_property.cpp#L594
+				if (data.pe_unusual_offset and is_unusual) or ent.ShouldAddParticles == "no_model_fallback" then //https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/particle_property.cpp#L594
 					ent:InvalidateBoneCache()
 					local manip = Vector(0, data.pe_unusual_offset or 0, 0)
 					local bone = ent:LookupBone("bip_head")
@@ -1732,7 +1732,7 @@ function PANEL:CreateItemParticles(models, bailfunc, data)
 						if bailfunc then bailfunc() end
 						return
 					end
-					AddEffect(tab)
+					AddEffect(tab, true)
 				end
 			end
 		end
