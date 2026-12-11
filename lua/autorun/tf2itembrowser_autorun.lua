@@ -3033,7 +3033,7 @@ if SERVER then
 					end
 				end
 
-				local function AddEffect(tab)
+				local function AddEffect(tab, is_unusual)
 					if !tf.GetDependency("pe+") then return end
 
 					local name = tab.system
@@ -3054,7 +3054,7 @@ if SERVER then
 					local p = PEPlus_SpawnParticle(ply, e:GetPos(), name, pcf, path, true)
 					if !IsValid(p) then return end
 
-					if data.pe_unusual_offset and tf.GetDependency("advbone") then //https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/particle_property.cpp#L594; yes, this applies to ALL effects attached to the model, even if it makes genteel smoke look dumb (https://www.youtube.com/watch?v=A0CBN92OhrY)
+					if data.pe_unusual_offset and tf.GetDependency("advbone") and is_unusual then //https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/game/shared/particle_property.cpp#L594; previously this offset also applied to genteel smoke (https://www.youtube.com/watch?v=A0CBN92OhrY) but this was purportedly fixed in the dec 10 26 TF2 update (https://wiki.teamfortress.com/wiki/December_10,_2026_Patch) - this change wasn't added to the publically available source code, so exempting all non-unusual fx is just what we're going with
 						local bone
 						if e2:LookupBone("bip_head") then
 							bone = "bip_head"
@@ -3145,7 +3145,7 @@ if SERVER then
 								e2.EntityMods.TF2ItemBrowser_Item.pe_unusual_offset = data.pe_unusual_offset
 							end
 						end
-						AddEffect(tab)
+						AddEffect(tab, true)
 					end
 				end
 				if data.pe_def then //do this second to make sure we don't spawn a default effect with the 1337 offset
